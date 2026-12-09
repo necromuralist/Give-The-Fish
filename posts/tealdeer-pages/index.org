@@ -186,6 +186,8 @@ If the environments are broken by an update, ~pipx~ is likely broken too, run th
 <<emacs-sudo-file>>
 
 <<emacs-init-directory>>
+
+<<emacs-remote-file>>
 #+end_src
 
 *** Open File With Sudo
@@ -206,6 +208,14 @@ This is to use a different ~init.el~ file (presumably for debugging).
 `emacs --init-directory={{path/to/directory-with-init/}}`
 #+end_src
 
+*** Emacs Tramp
+Use tramp to open a remote file with ssh see [[https://www.gnu.org/software/emacs/manual/html_node/emacs/Remote-Files.html][Remote Files]] in the emacs manual.
+
+#+begin_src markdown :noweb-ref emacs-remote-file
+- Open a remote file with ssh.
+
+`C-x C-f /ssh:<username>@<address>:<path to file>`
+#+end_src
 ** Image Magick
 #+begin_src noweb :tangle ../dingehaufen/tealdeer/pages/magick-convert.patch.md :exports none
 <<magick-remove-background>>
