@@ -53,7 +53,7 @@ This relies on the fact that words being defined are in all-caps. It ends up cat
 This selects a random adjective from a file created by grepping the Gutenberg unabridged Webster's dictionary.
 
 #+begin_src fish :noweb-ref random-adjective
-abbr --add -- word "shuf -n1 ~/.local/share/choice/adjectives.txt"
+abbr --add -- adjective "shuf -n1 ~/.local/share/choice/adjectives.txt"
 #+end_src
 
 The ~adjectives.txt~ file was created from  =websters-unabridged-dictionary-project-gutenberg.txt.gz= using zgrep.
@@ -68,7 +68,7 @@ This relies on the fact that words being defined are in all-caps. It ends up cat
 This selects a random verb from a file created by grepping the Gutenberg unabridged Webster's dictionary.
 
 #+begin_src fish :noweb-ref random-verb
-abbr --add -- word "shuf -n1 ~/.local/share/choice/verbs.txt"
+abbr --add -- verb "shuf -n1 ~/.local/share/choice/verbs.txt"
 #+end_src
 
 The ~verbs.txt~ file was created from  =websters-unabridged-dictionary-project-gutenberg.txt.gz= using zgrep.
@@ -81,7 +81,7 @@ zgrep -B 1 ' v\.' websters-unabridged-dictionary-project-gutenberg.txt.gz | grep
 This selects a random gerund from a file created by grepping the Gutenberg unabridged Webster's dictionary.
 
 #+begin_src fish :noweb-ref random-gerund
-abbr --add -- word "shuf -n1 ~/.local/share/choice/gerunds.txt"
+abbr --add -- gerund "shuf -n1 ~/.local/share/choice/gerunds.txt"
 #+end_src
 
 The ~gerunds.txt~ file was created from  =websters-unabridged-dictionary-project-gutenberg.txt.gz= using zgrep.
@@ -95,7 +95,7 @@ zgrep -A 1 "[A-Z]\+ING" websters-unabridged-dictionary-project-gutenberg.txt.gz 
 This selects a random noun from a file created by grepping the Gutenberg unabridged Webster's dictionary.
 
 #+begin_src fish :noweb-ref random-noun
-abbr --add -- word "shuf -n1 ~/.local/share/choice/nouns.txt"
+abbr --add -- noun "shuf -n1 ~/.local/share/choice/nouns.txt"
 #+end_src
 
 The ~verbs.txt~ file was created from  =websters-unabridged-dictionary-project-gutenberg.txt.gz= using zgrep.
