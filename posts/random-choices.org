@@ -15,6 +15,14 @@
 #+begin_src sh :tangle ../dingehaufen/conf.d/choices.fish :exports none
 <<random-word>>
 
+<<random-adjective>>
+
+<<random-gerund>>
+
+<<random-nouns>>
+
+<<random-verb>>
+
 <<random-motif>>
 #+end_src
 
@@ -25,12 +33,12 @@ It expects there to be a folder =~/.local/share/choice/= with the files:
  - ~words.txt~: a text file with words to choose from (currently in ~/datasets/choices/words.txt~ on external hard drive)
  - ~motif-index.txt.gz~: a gzipped text file with motifs to choose from (currently in ~/datasets/choices/Thompson_2016_Motif-Index_horc_searchtext.txt.gz~ on external hard drive)
 
-* Random Word
-
+* Random Words
+** Word
 This selects a random word from a file created by grepping the Gutenberg unabridged Webster's dictionary.
 
 #+begin_src fish :noweb-ref random-word
-abbr --add -- word "random choice (cat ~/.local/share/choice/words.txt)"
+abbr --add -- word "shuf -n1 ~/.local/share/choice/words.txt"
 #+end_src
 
 The ~words.txt~ file was created from the =~/pCloud/synced/reading/423-websters-unabridged-dictionary/websters-unabridged-dictionary-project-gutenberg.txt= using grep.
@@ -40,6 +48,61 @@ grep -P "[A-Z][A-Z]+" <file> > words.txt
 #+end_src
 
 This relies on the fact that words being defined are in all-caps. It ends up catching more than just the words but I figure I'll update it as I find the other cases.
+
+** Adjective
+This selects a random adjective from a file created by grepping the Gutenberg unabridged Webster's dictionary.
+
+#+begin_src fish :noweb-ref random-adjective
+abbr --add -- word "shuf -n1 ~/.local/share/choice/adjectives.txt"
+#+end_src
+
+The ~adjectives.txt~ file was created from  =websters-unabridged-dictionary-project-gutenberg.txt.gz= using zgrep.
+
+#+begin_src fish
+zgrep -B 1 ' a\.' websters-unabridged-dictionary-project-gutenberg.txt.gz | grep '[A-Z][A-Z]\+[[:space:]]*$'
+#+end_src
+
+This relies on the fact that words being defined are in all-caps. It ends up catching more than just the words but I figure I'll update it as I find the other cases.
+
+** Verb
+This selects a random verb from a file created by grepping the Gutenberg unabridged Webster's dictionary.
+
+#+begin_src fish :noweb-ref random-verb
+abbr --add -- word "shuf -n1 ~/.local/share/choice/verbs.txt"
+#+end_src
+
+The ~verbs.txt~ file was created from  =websters-unabridged-dictionary-project-gutenberg.txt.gz= using zgrep.
+
+#+begin_src fish
+zgrep -B 1 ' v\.' websters-unabridged-dictionary-project-gutenberg.txt.gz | grep '[A-Z][A-Z]\+[[:space:]]*$'
+#+end_src
+
+** Gerund
+This selects a random gerund from a file created by grepping the Gutenberg unabridged Webster's dictionary.
+
+#+begin_src fish :noweb-ref random-gerund
+abbr --add -- word "shuf -n1 ~/.local/share/choice/gerunds.txt"
+#+end_src
+
+The ~gerunds.txt~ file was created from  =websters-unabridged-dictionary-project-gutenberg.txt.gz= using zgrep.
+
+#+begin_src fish
+zgrep -A 1 "[A-Z]\+ING" websters-unabridged-dictionary-project-gutenberg.txt.gz | grep -B 1 ' v\.' | grep grep '[A-Z][A-Z]\+[[:space:]]*$'
+#+end_src
+
+
+** Noun
+This selects a random noun from a file created by grepping the Gutenberg unabridged Webster's dictionary.
+
+#+begin_src fish :noweb-ref random-noun
+abbr --add -- word "shuf -n1 ~/.local/share/choice/nouns.txt"
+#+end_src
+
+The ~verbs.txt~ file was created from  =websters-unabridged-dictionary-project-gutenberg.txt.gz= using zgrep.
+
+#+begin_src fish
+zgrep -B 1 ' n\.' websters-unabridged-dictionary-project-gutenberg.txt.gz | grep '[A-Z][A-Z]\+[[:space:]]*$'
+#+end_src
 
 * Random Motif
 

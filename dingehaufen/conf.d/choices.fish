@@ -1,4 +1,12 @@
-abbr --add -- word "random choice (cat ~/.local/share/choice/words.txt)"
+abbr --add -- word "shuf -n1 ~/.local/share/choice/words.txt"
+
+abbr --add -- word "shuf -n1 ~/.local/share/choice/adjectives.txt"
+
+abbr --add -- word "shuf -n1 ~/.local/share/choice/gerunds.txt"
+
+
+
+abbr --add -- word "shuf -n1 ~/.local/share/choice/verbs.txt"
 
 abbr --add -- motif "random choice (gzip -cd \
     ~/.local/share/choice/motif-index.txt.gz)"
