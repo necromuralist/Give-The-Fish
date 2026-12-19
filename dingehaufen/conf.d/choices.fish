@@ -4,7 +4,7 @@ abbr --add -- adjective "shuf -n1 ~/.local/share/choice/adjectives.txt"
 
 abbr --add -- gerund "shuf -n1 ~/.local/share/choice/gerunds.txt"
 
-
+abbr --add -- noun "shuf -n1 ~/.local/share/choice/nouns.txt"
 
 abbr --add -- verb "shuf -n1 ~/.local/share/choice/verbs.txt"
 

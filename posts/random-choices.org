@@ -19,7 +19,7 @@
 
 <<random-gerund>>
 
-<<random-nouns>>
+<<random-noun>>
 
 <<random-verb>>
 
@@ -89,7 +89,6 @@ The ~gerunds.txt~ file was created from  =websters-unabridged-dictionary-project
 #+begin_src fish
 zgrep -A 1 "[A-Z]\+ING" websters-unabridged-dictionary-project-gutenberg.txt.gz | grep -B 1 ' v\.' | grep grep '[A-Z][A-Z]\+[[:space:]]*$'
 #+end_src
-
 
 ** Noun
 This selects a random noun from a file created by grepping the Gutenberg unabridged Webster's dictionary.
