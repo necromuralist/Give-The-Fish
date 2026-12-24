@@ -118,7 +118,7 @@ abbr --add -- vang "shuf -n1 ~/.local/share/choice/verbs.txt; shuf -n1 ~/.local/
 ** VNG - Verb Noun or Gerund
 
 #+begin_src fish :noweb-ref random-vng
-abbr --add -- vang "shuf -n1 ~/.local/share/choice/(random choice verbs.txt nouns.txt gerunds.txt)"
+abbr --add -- vng "shuf -n1 ~/.local/share/choice/(random choice verbs.txt nouns.txt gerunds.txt)"
 #+end_src
 
 * Random Motif

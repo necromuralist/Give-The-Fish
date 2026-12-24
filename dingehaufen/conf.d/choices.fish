@@ -10,7 +10,7 @@ abbr --add -- verb "shuf -n1 ~/.local/share/choice/verbs.txt"
 
 abbr --add -- vang "shuf -n1 ~/.local/share/choice/verbs.txt; shuf -n1 ~/.local/share/choice/adjectives.txt; shuf -n1 ~/.local/share/choice/nouns.txt; shuf -n1 ~/.local/share/choice/gerunds.txt"
 
-abbr --add -- vang "shuf -n1 ~/.local/share/choice/(random choice verbs.txt nouns.txt gerunds.txt)"
+abbr --add -- vng "shuf -n1 ~/.local/share/choice/(random choice verbs.txt nouns.txt gerunds.txt)"
 
 abbr --add -- motif "random choice (gzip -cd \
     ~/.local/share/choice/motif-index.txt.gz)"
