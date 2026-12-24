@@ -110,7 +110,7 @@ zgrep -B 1 ' n\.' websters-unabridged-dictionary-project-gutenberg.txt.gz | grep
 A convenience abbreviation to pull the four word-types.
 
 #+begin_src fish :noweb-ref random-vang
-abbr --add -- vang "shuf -n1 ~/.local/share/choice/nouns.txt; shuf -n1 ~/.local/share/choice/adjectives.txt; shuf -n1 ~/.local/share/choice/nouns.txt; shuf -n1 ~/.local/share/choice/gerunds.txt"
+abbr --add -- vang "shuf -n1 ~/.local/share/choice/verbs.txt; shuf -n1 ~/.local/share/choice/adjectives.txt; shuf -n1 ~/.local/share/choice/nouns.txt; shuf -n1 ~/.local/share/choice/gerunds.txt"
 #+end_src
 
 * Random Motif
