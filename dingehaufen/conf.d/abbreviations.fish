@@ -97,3 +97,5 @@ abbr --add -- morf "mupdf-gl (ls | shuf -n1)"
 abbr --add -- bs "byobu -dR"
 
 abbr --add -- bls "byobu -ls"
+
+abbr --add -- tldrp "tldr --pager"
