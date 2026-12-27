@@ -84,6 +84,8 @@ abbr --add -- pdfsplit "mutool poster -x 2"
 
 # leftovers
 
+abbr --add -- lsd "ls --directory */"
+
 abbr --add -- lsn "ls --color | cat -n"
 
 abbr --add -- lS "ls -sSh1"
