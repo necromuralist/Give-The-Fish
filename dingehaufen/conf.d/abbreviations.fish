@@ -47,6 +47,8 @@ abbr --add -- gdiffn "git diff --name-status"
 abbr --add -- usetheirs "git checkout --theirs"
 abbr --add -- useours "git checkout --ours"
 
+abbr --add -- issues "gh issue list"
+
 # pass
 abbr --add -- p "pass"
 abbr --add -- pgs "pass git sync"

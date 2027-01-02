@@ -42,6 +42,8 @@
 
 <<git-checkout>>
 
+<<github-issues>>
+
 # pass
 <<syncpass>>
 
@@ -222,6 +224,15 @@ abbr --add -- codechanges "git log -p"
 abbr --add -- logdiff "git log -p"
 abbr --add -- gdiff "git diff"
 abbr --add -- gdiffn "git diff --name-status"
+#+end_src
+
+** GitHub Issues
+
+Use ~issues~ to list open issues in the current repository with the GitHub CLI.
+To include closed issues, use ~issues --state all~.
+
+#+begin_src fish :noweb-ref github-issues
+abbr --add -- issues "gh issue list"
 #+end_src
 
 * Pass
