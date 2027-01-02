@@ -1,0 +1,84 @@
+#+BEGIN_COMMENT
+.. title: TMUX Configuration
+.. slug: tmux-configuration
+.. date: 2027-01-01 15:38:23 UTC-08:00
+.. tags: tmux,configuration
+.. category: TMUX
+.. link: 
+.. description: A tmux configuration file
+.. type: text
+.. status: 
+.. updated: 
+
+#+END_COMMENT
+#+begin_src noweb :tangle ../dingehaufen/dot.tmux.conf :exports none :noweb yes
+<<escape-key>>
+
+<<nested-tmux>>
+
+# splitting into panes
+<<panes-horizontal>>
+
+<<panes-vertical>>
+
+<<panse-kill>>
+#+end_src
+
+The configuration is output to a file in =dingehaufen/= called =dot.tmux.conf=. To use it, copy it or link to it as =~/.tmux.conf=.
+
+#+begin_notecard
+The stuff online says to put it in =~/.byobu/.tmux.conf= but that folder doesn't exist on my laptop. =~/.config/byobu/= does so I'll try putting it there.
+#+end_notecard
+
+* Change The Escape Key
+
+This changes the escape key from the default Control-a to Control-z.
+
+#+begin_src fish :noweb-ref escape-key
+unbind C-z
+set -g prefix C-z
+#+end_src
+
+* Send TMUX Commands To Nested TMUX
+
+This makes it so you can send a tmux command to a tmux session that's opened within a tmux session... Usually because I opened tmux on my local machine, ssh'd into a remote machine, then opened (more likely re-attached to) a tmux session on the remote machine. I kept it at =a= like the examples say to do, since I was having troubles using =z= (although that problem might be fixed so I might change it to =z= so I can use =C-z z= instead of =C-z a=.
+
+#+begin_src fish :noweb-ref nested-tmux
+# send a command to a nested tmux session with
+# <escape sequence> a => C-z a
+
+bind-key a send-prefix
+#+end_src
+
+Source: https://still.visualmode.dev/tils/cd2ca834-set-up-forwarding-prefix-for-nested-session
+
+* Splitting Into Panes
+
+I was going to leave this as the defaults, but changing the escape key seemed to break the key-bindings anyway so I'm changing them to something easier to remember.
+
+Source: https://www.terminal.guide/tools/multiplexer/tmux/split-window-guide/
+
+** Splitting Horizontally
+This creates two panes, one above the other.
+
+#+begin_src fish :noweb-ref panes-horizontal
+
+bind - split-window -v -c "#{pane_current_path}"
+bind _ split-window -v -c "#{pane_current_path}"
+#+end_src
+
+** Splitting Vertically
+
+#+begin_src fish :noweb-ref panes-vertical
+# vertical divider (side-by-side)
+bind | split-window -h -c "#{pane_current_path}"
+bind \\ split-window -h -c "#{pane_current_path}"
+#+end_src
+
+** Kill the Pane
+This is the default binding, but something else in the configuration seems to break it so I'm re-setting it here.
+
+#+begin_src fish :noweb-ref panes-kill
+# close current pane
+bind x kill-pane
+#+end_src

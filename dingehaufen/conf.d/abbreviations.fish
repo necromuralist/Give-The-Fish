@@ -84,6 +84,8 @@ abbr --add -- pdfsplit "mutool poster -x 2"
 
 # leftovers
 
+abbr --add -- lsd "ls --directory */"
+
 abbr --add -- lsn "ls --color | cat -n"
 
 abbr --add -- lS "ls -sSh1"
@@ -95,3 +97,5 @@ abbr --add -- morf "mupdf-gl (ls | shuf -n1)"
 abbr --add -- bs "byobu -dR"
 
 abbr --add -- bls "byobu -ls"
+
+abbr --add -- tldrp "tldr --pager"

@@ -77,6 +77,8 @@
 
 # leftovers
 
+<<list-directories>>
+
 <<enumerate-files>>
 
 <<files-by-size>>
@@ -88,6 +90,8 @@
 <<byobu-screen>>
 
 <<byobu-list>>
+
+<<tldr-pager>>
 #+end_src
 
 #+begin_notecard
@@ -328,6 +332,14 @@ abbr --add -- pdfsplit "mutool poster -x 2"
   
 * File Listings
 
+** List Directories
+
+A shortcut to list only the directories in the current directory (not as intuitive as I'd have thought).
+
+#+begin_src fish :noweb-ref list-directories
+abbr --add -- lsd "ls --directory */"
+#+end_src
+
 ** Enumerate Files
 
 #+begin_src fish :noweb-ref enumerate-files
@@ -388,6 +400,14 @@ abbr --add -- bs "byobu -dR"
 abbr --add -- bls "byobu -ls"
 #+end_src
 
+* TLDR
+** TLDR With a Pager
+
+Use a pager so you can see output that doesn't fit on one screen.
+
+#+begin_src fish :noweb-ref tldr-pager
+abbr --add -- tldrp "tldr --pager"
+#+end_src
 * Links
 - abbr - manage fish abbreviations — fish-shell 3.6.1 documentation [Internet]. [cited 2023 Jun 22]. Available from: https://fishshell.com/docs/current/cmds/abbr.html
 - faho. Answer to “Fish shell; import config into main config” [Internet]. Stack Overflow. 2018 [cited 2023 Jun 23]. Available from: https://stackoverflow.com/a/48749763
