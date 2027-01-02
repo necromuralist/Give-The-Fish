@@ -26,6 +26,10 @@
 
 The configuration is output to a file in =dingehaufen/= called =dot.tmux.conf=. To use it, copy it or link to it as =~/.tmux.conf=.
 
+#+begin_notecard
+The stuff online says to put it in =~/.byobu/.tmux.conf= but that folder doesn't exist on my laptop. =~/.config/byobu/= does so I'll try putting it there.
+#+end_notecard
+
 * Change The Escape Key
 
 This changes the escape key from the default Control-a to Control-z.
