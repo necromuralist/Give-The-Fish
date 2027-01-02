@@ -26,6 +26,10 @@
 
 The configuration is output to a file in =dingehaufen/= called =dot.tmux.conf=. To use it, copy it or link to it as =~/.tmux.conf=.
 
+#+begin_notecard
+The stuff online says to put it in =~/.byobu/.tmux.conf= but that folder doesn't exist on my laptop. =~/.config/byobu/= does so I'll try putting it there.
+#+end_notecard
+
 * Change The Escape Key
 
 This changes the escape key from the default Control-a to Control-z.
@@ -35,7 +39,7 @@ unbind C-z
 set -g prefix C-z
 #+end_src
 
-* Send Tmux Commands To Nested TMUX
+* Send TMUX Commands To Nested TMUX
 
 This makes it so you can send a tmux command to a tmux session that's opened within a tmux session... Usually because I opened tmux on my local machine, ssh'd into a remote machine, then opened (more likely re-attached to) a tmux session on the remote machine. I kept it at =a= like the examples say to do, since I was having troubles using =z= (although that problem might be fixed so I might change it to =z= so I can use =C-z z= instead of =C-z a=.
 
@@ -54,7 +58,7 @@ I was going to leave this as the defaults, but changing the escape key seemed to
 
 Source: https://www.terminal.guide/tools/multiplexer/tmux/split-window-guide/
 
-** Splitting Horzontally
+** Splitting Horizontally
 This creates two panes, one above the other.
 
 #+begin_src fish :noweb-ref panes-horizontal
